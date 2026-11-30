@@ -1,0 +1,27 @@
+diff --git a/Hashes.h b/Hashes.h
+index 98615bdc2945..379a0b5d7100 100644
+--- a/Hashes.h
++++ b/Hashes.h
+@@ -709,6 +709,10 @@ inline void rapidhashMicro_test (const void * key, int len, uint32_t seed, void
+ inline void rapidhashNano_test (const void * key, int len, uint32_t seed, void * out) {
+   *(uint64_t*)out = rapidhashNano_withSeed(key, (uint64_t)len, (uint64_t)seed);
+ }
++#include "../../zing.h"
++inline void zing_test (const void * key, int len, uint32_t seed, void * out) {
++  *(uint64_t*)out = zing64(key, (size_t)len, (uint64_t)seed);
++}
+ #endif
+ 
+ #ifdef HAVE_INT64
+diff --git a/main.cpp b/main.cpp
+index 4ce3ae0f321e..5a5229e234fd 100644
+--- a/main.cpp
++++ b/main.cpp
+@@ -811,6 +811,7 @@ HashInfo g_hashes[] =
+ { rapidhash_test,       64, 0x1FDC65EE, "rapidhash", "rapidhash v3", GOOD, {}},
+ { rapidhashMicro_test,  64, 0x6F183D61, "rapidhashMicro", "rapidhashMicro", GOOD, {}},
+ { rapidhashNano_test,   64, 0x2C200DC7, "rapidhashNano", "rapidhashNano", GOOD, {}},
++{ zing_test,            64, 0xF98F3A12, "zing", "zing (64-bit, AES lanes)", GOOD, {}},
+ #endif
+ { nmhash32_test,        32, nmhash32_broken() ? 0U : 0x12A30553, "nmhash32",  nmhash32_desc,  GOOD, {}},
+ { nmhash32x_test,       32, nmhash32_broken() ? 0U : 0xA8580227, "nmhash32x", nmhash32x_desc, GOOD, {}},

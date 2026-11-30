@@ -1,0 +1,12 @@
+/third_party/
+/bench
+/bench_jit
+/test
+/test_jit
+/test_io
+/zingsum
+/zing-forge
+/zingcoin
+*.log
+*.o
+.DS_Store
